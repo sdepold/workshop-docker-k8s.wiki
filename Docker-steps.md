@@ -29,8 +29,21 @@ CMD ["yarn", "start"]
 
 Afterwards run the following commands:
 
-```
+```sh
+# Create a new docker image called todo-app with version 1.0.0
+# Mind the dot at the end :)
+docker build -t todo-app:1.0.0 .
 
+# Get an overview of your local docker image
+docker image ls
+
+# Run the image locally
+# Will bind the port 3000 from the container to the host (via the -p argument)
+# Will define an environment variable which tells the frontend where to find the API
+docker run -p 3000:3000 -e API_BASE_PATH=http://host.docker.internal:5000 todo-app:1.0.0
+
+# If you are using Linux, you just have to execute
+docker run -p 3000:3000 todo-app:1.0.0
 ```
 
 ## Dockerizing the backend
