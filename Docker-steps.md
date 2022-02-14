@@ -5,13 +5,26 @@ During the workshop, we are running a series of Docker commands. Here is an over
 Inside of the directory `todo-app` create a file `Dockerfile` with the following content:
 
 ```dockerfile
-FROM node:16            # base image
-EXPOSE 3000             # expose the port of the app
-WORKDIR /srv/todo-app   # define the directory in which commands are executed
-ADD . /srv/todo-app     # copy the current directory to the working directory
-RUN yarn                # install dependencies via yarn
-ENV NODE_ENV production # define that app is running production mode
-CMD ["yarn", "start"]   # this is the command that will be executed when container runs
+# base image
+FROM node:16
+
+# expose the port of the app
+EXPOSE 3000
+
+# define the directory in which commands are executed
+WORKDIR /srv/todo-app
+
+# copy the current directory to the working directory
+ADD . /srv/todo-app
+
+# install dependencies via yarn
+RUN yarn
+
+# define that app is running production mode
+ENV NODE_ENV production
+
+# this is the command that will be executed when container runs
+CMD ["yarn", "start"]
 ```
 
 Afterwards run the following commands:
