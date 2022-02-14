@@ -46,4 +46,6 @@ docker run -p 3000:3000 -e API_BASE_PATH=http://host.docker.internal:5000 todo-a
 docker run -p 3000:3000 todo-app:1.0.0
 ```
 
+You should be able to open http://localhost:3000 now. Since the API is not started yet, the container will crash however.
+
 ## Dockerizing the backend
