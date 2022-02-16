@@ -85,13 +85,18 @@ Inspec our services:
 kubectl get services
 ```
 
+**Now you should be able to access your todo app via http://localhost 🎉**
+
+
+***
+
 ## 5. Bonus: Scaling deployments
-First, remove our old FE pod since we want to recreate it with scaling support:
+First, remove your old FE pod since we want to recreate it with scaling support:
 ```
 kubectl delete pod todo-app
 ```
 
-Create the spec with desired number of pods:
+Create the spec file `todo-app-deployment.yaml` with your desired number of pods (the key replicas):
 ```yaml
 apiVersion: apps/v1
 kind: Deployment
