@@ -13,10 +13,11 @@ kubectl get namespaces
 Create the pod for FE:
 ```
 kubectl run todo-app \
+kubectl run todo-app \
 --image=todo-app:1.0.0 \
 --labels=app=todo-app \
 --port=3000 \
---env=http://host.docker.internal:5000
+--env="API_BASE_PATH=http://host.docker.internal:5000"
 ```
 
 Check pods:
