@@ -132,6 +132,6 @@ kubectl apply -f todo-app-deployment.yaml
 
 Inspec our FE pods:
 ```
-kubectl describe todo-app
+kubectl describe pod todo-deployment
 ```
 
